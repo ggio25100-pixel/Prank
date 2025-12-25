@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>⚠️ PERINGATAN</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: black;
+      color: red;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    h1 {
+      font-size: 3.2em;
+      animation: blink 0.8s infinite;
+      text-shadow: 0 0 15px red;
+    }
+    p {
+      color: white;
+      font-size: 1.2em;
+    }
+    @keyframes blink {
+      0% {opacity: 1;}
+      50% {opacity: 0.2;}
+      100% {opacity: 1;}
+    }
+  </style>
+</head>
+<body onclick="startPrank()">
+  <div>
+    <h1>⚠️ HP KAMU DISADAP ⚠️</h1>
+    <p>Data sedang dikirim...</p>
+    <p><small>(Sentuh layar)</small></p>
+  </div>
+
+  <audio id="laugh">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_1a7b7e6c33.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function startPrank() {
+      // mainkan suara
+      document.getElementById("laugh").play();
+
+      // getar HP (pola serem 😹)
+      if (navigator.vibrate) {
+        navigator.vibrate([300, 200, 300, 200, 600]);
+      }
+    }
+  </script>
+</body>
+</html>
